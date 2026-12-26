@@ -22,7 +22,7 @@ save(png("changed"), f); _ok("a changed attribute", h.bars.width ≈ (maximum(x)
 s = TraitCSV.read(joinpath(D, "sensors.csv"))
 print(summary_text(s))
 d = describe(s);
-_ok("a second shape", [c.eltype for c in d] == ["Float64", "Union{Missing, Float64}", "Union{Missing, Float64}", "Union{Missing, Float64}", "Union{Missing, Int64}", "String"] && [c.nmissing for c in d] == [0, 16, 21, 16, 13, 0])
+_ok("a second shape", [c.eltype for c in d] == ["Float64", "Option{Float64}", "Option{Float64}", "Option{Float64}", "Option{Int64}", "String"] && [c.nmissing for c in d] == [0, 16, 21, 16, 13, 0])
 # a mistake teaches: missing cells, and the message names the fix
 floats(s, "s1")   # ERROR expected
 s1 = floats(s, "s1"; skipmissing = true);
